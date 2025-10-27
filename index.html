@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>$TIP — x402 Tipping Currency</title>
+  <style>
+    :root{
+      --bg-0:#0b1020; --bg-1:#0f1630; --bg-2:#0a1422;
+      --card:#0e162b; --card-2:#0b1224; --b:#1f2a44; --muted:#9aa4b2;
+      --text:#e7ecf3; --yellow:#f7d14a; --yellow-2:#e9c43f; --green:#22c55e; --purple:#8b5cf6;
+      --shadow: 0 10px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text); background:radial-gradient(1200px 600px at 70% -20%, rgba(139,92,246,.20), transparent),
+                         radial-gradient(800px 400px at 10% 10%, rgba(34,197,94,.15), transparent),
+                         var(--bg-0);
+      background-attachment: fixed;
+    }
+    a{color:#b3c7ff;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1160px;margin:0 auto;padding:0 22px}
+    .nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(120%) blur(8px);
+         background:rgba(10,18,34,.5); border-bottom:1px solid #162038}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .shield{width:36px;height:36px;border-radius:12px;background:linear-gradient(180deg,#14203d,#0d1530);
+            display:grid;place-items:center;border:1px solid #1c2846;box-shadow:var(--shadow)}
+    .shield svg{width:22px;height:22px}
+    .nav-links{display:none;gap:18px;color:#c6cfda}
+    @media(min-width:900px){.nav-links{display:flex}}
+    .btn{border:1px solid #273458;background:#121d38;color:#cfd7e6;padding:10px 14px;border-radius:12px;transition:.18s;
+         text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+    .btn:hover{background:#182446}
+    .btn-yellow{background:var(--yellow);border-color:#000;color:#000;font-weight:700}
+    .btn-yellow:hover{background:var(--yellow-2);transform:translateY(-1px)}
+    .hero{padding:64px 0 8px;text-align:center}
+    .title{font-size:44px;line-height:1.07;margin:14px 0 10px;font-weight:900;letter-spacing:.2px}
+    @media(min-width:900px){.title{font-size:64px}}
+    .sub{max-width:760px;margin:0 auto;color:#c3ccda}
+    .hero-cta{margin:26px 0 8px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .chips{font-size:12px;color:#9fb0c8;display:flex;gap:18px;justify-content:center;margin:8px 0}
+    .grid{display:grid;gap:22px}
+    .two{grid-template-columns:1fr}
+    @media(min-width:1000px){.two{grid-template-columns:1.15fr .85fr}}
+    .card{background:linear-gradient(180deg, rgba(20,32,61,.75), rgba(13,21,48,.55));border:1px solid #1a2340;
+          border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card-inner{padding:18px}
+    .section{padding:26px 0 0}
+    .wallet-head{display:flex;align-items:center;justify-content:space-between}
+    .mono{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+    .muted{color:var(--muted)}
+    .network-btn{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #24304c;border-radius:12px;
+                 background:#0f1a36;cursor:pointer}
+    .dropdown{position:relative}
+    .menu{position:absolute;right:0;top:100%;margin-top:8px;width:270px;background:#0c162f;border:1px solid #202c4b;
+          border-radius:14px;box-shadow:var(--shadow);display:none}
+    .menu.open{display:block}
+    .menu button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;border:0;background:transparent;color:#d6def0;
+                 padding:10px 12px;cursor:pointer}
+    .menu button:hover{background:#142348}
+    .svg-ico{width:18px;height:18px;border-radius:999px;background:#223358;display:grid;place-items:center}
+    .range-wrap{display:flex;gap:14px;align-items:center}
+    input[type=range]{width:100%}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .actions .btn{justify-content:center}
+    .actions .btn-outline{background:transparent}
+    .actions .full{grid-column:1/-1}
+    .pre{background:#0a142a;border:1px solid #1a2546;border-radius:14px;padding:12px;overflow:auto}
+    .list{list-style:none;margin:10px 0 0;padding:0}
+    .list li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #172443;color:#cfd6e7}
+    .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#0f1e3d;border:1px solid #203055;color:#a8b6ce;
+          font-size:12px}
+    .tabs{display:inline-flex;background:#0c1835;border:1px solid #1b274a;border-radius:12px;padding:4px}
+    .tabs button{border:0;background:transparent;color:#cbd5e8;padding:8px 12px;border-radius:10px;cursor:pointer}
+    .tabs button.active{background:#182446;color:#fff;box-shadow:inset 0 0 0 1px #28365a}
+    .three{grid-template-columns:1fr;gap:16px}
+    @media(min-width:900px){.three{grid-template-columns:repeat(3,1fr)}}
+    .panel{background:linear-gradient(180deg, rgba(13,22,45,.65), rgba(9,16,34,.5));border:1px solid #1b274a;border-radius:16px;padding:16px}
+    h2{font-size:28px;margin:0 0 10px}
+    @media(min-width:900px){h2{font-size:34px}}
+    .cta{margin:24px 0;background:linear-gradient(180deg, rgba(18,29,56,.7), rgba(12,22,45,.5));
+         border:1px solid #1b274a;border-radius:18px;padding:22px;display:grid;gap:18px}
+    @media(min-width:900px){.cta{grid-template-columns:2fr 1fr;align-items:center}}
+    footer{border-top:1px solid #162038;color:#9db0c8;text-align:center;padding:24px 0;margin-top:36px}
+    /* Modal */
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:20px}
+    .overlay.open{display:grid}
+    .modal{background:#0d1936;border:1px solid #223357;border-radius:18px;max-width:720px;width:100%;box-shadow:var(--shadow)}
+    .modal .head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #1a274d}
+    .modal .body{padding:18px}
+    .grid-2{display:grid;gap:16px}
+    @media(min-width:760px){.grid-2{grid-template-columns:1fr 1fr}}
+    .net-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+    .net-item{border:1px solid #223357;border-radius:12px;padding:8px;display:flex;align-items:center;gap:8px;background:#0d1836;cursor:pointer}
+    .net-item.active{outline:2px solid rgba(247,209,74,.5)}
+    .qr{width:120px;height:120px;background:conic-gradient(from 45deg, #000 0 25%, #fff 0 50%, #000 0 75%, #fff 0);
+        background-size:20px 20px;border:6px solid #fff;margin:10px auto;border-radius:6px}
+    .small{font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="shield"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5l7-3z" stroke="#5b6a8f" fill="#0f1b3a"/></svg></div>
+        <div>
+          <div style="font-weight:900;letter-spacing:.3px">$TIP</div>
+          <div class="small" style="color:#9db0c8">Open tipping • x402-powered</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a class="btn" href="#docs">Docs</a>
+        <a class="btn" href="#ecosystem">Ecosystem</a>
+        <a class="btn" href="#tokenomics">Tokenomics</a>
+        <a class="btn btn-yellow" href="#get">Get $TIP</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container hero">
+    <div class="shield" style="margin:0 auto"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5l7-3z" stroke="#5b6a8f" fill="#0f1b3a"/></svg></div>
+    <div class="title">$TIP — Instant tipping for <span style="color:var(--yellow)">x402</span>-enabled sites</div>
+    <p class="sub">Lightweight, blockchain‑agnostic tipping token for the x402 payments layer. Stream micro‑payments, tip creators, and monetize APIs with one line of code.</p>
+    <div class="hero-cta">
+      <a href="#get" class="btn btn-yellow">▶ Try it out</a>
+      <a href="#docs" class="btn">Read the docs</a>
+      <a href="#whitepaper" class="btn">Whitepaper</a>
+    </div>
+    <div class="chips"><span>0% protocol fee</span><span>•</span><span>Instant settlement</span><span>•</span><span>Open standard</span></div>
+  </div>
+
+  <div class="container section grid two">
+    <!-- Wallet / interactive card -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="wallet-head">
+          <div>
+            <div class="small muted">Wallet — connected</div>
+            <div class="mono" style="font-weight:800;font-size:26px">128.42 $TIP</div>
+          </div>
+          <div class="dropdown">
+            <button id="netBtn" class="network-btn">
+              <span class="svg-ico" id="netIcon"></span>
+              <span id="netLabel"></span>
+              <svg width="16" height="16" viewBox="0 0 20 20" style="opacity:.75"><path d="M5 7l5 6 5-6" fill="#b6c3d8"></path></svg>
+            </button>
+            <div id="netMenu" class="menu"></div>
+          </div>
+        </div>
+
+        <div class="section actions">
+          <a class="btn">Send Tip</a>
+          <a class="btn btn-outline">Receive</a>
+          <a class="btn full">Create Tip Link</a>
+        </div>
+
+        <div class="section">
+          <div class="small muted">Amount</div>
+          <div class="range-wrap">
+            <input id="amount" type="range" min="0.05" max="10" step="0.05" value="0.50"/>
+            <div class="mono" id="amountLabel">0.50 $TIP</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="small muted">x402 request</div>
+          <div class="pre mono small" id="curlBox"></div>
+          <div style="margin-top:8px;display:flex;gap:10px">
+            <a class="btn" id="copyBtn">Copy</a>
+            <a class="btn btn-yellow" id="openModalBtn">Simulate payment</a>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="small muted">Recent tips</div>
+          <ul class="list" id="tipsList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right info cards -->
+    <div class="grid">
+      <div class="panel">
+        <div class="small" style="color:var(--yellow)">x402 enables API‑first payments</div>
+        <h3 style="margin:6px 0 8px">Built around HTTP 402</h3>
+        <ul style="margin:0;padding-left:18px;color:#cfd6e7">
+          <li>No accounts, emails or OAuth</li>
+          <li>Instant blockchain settlement</li>
+          <li>Header‑based verification</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="small" style="color:var(--yellow)">Choose the network that fits your users</div>
+        <h3 style="margin:6px 0 8px">Blockchain‑agnostic</h3>
+        <ul style="margin:0;padding-left:18px;color:#cfd6e7">
+          <li>Auto‑convert at gateway</li>
+          <li>Unified $TIP ticker across chains</li>
+          <li>Same SDK for all</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="small" style="color:var(--yellow)">One line of middleware to start</div>
+        <h3 style="margin:6px 0 8px">Frictionless UX</h3>
+        <ul style="margin:0;padding-left:18px;color:#cfd6e7">
+          <li>Works with any HTTP stack</li>
+          <li>Creators get tip links</li>
+          <li>Wallet connect optional</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div id="ecosystem" class="container section">
+    <div class="tabs">
+      <button id="tabCreators" class="active">Creators</button>
+      <button id="tabAPIs">APIs</button>
+      <button id="tabPlatforms">Platforms</button>
+    </div>
+    <div id="tabContent" class="section grid three"></div>
+  </div>
+
+  <!-- Docs -->
+  <div id="docs" class="container section">
+    <h2>Developer quickstart</h2>
+    <div class="grid two">
+      <div class="panel">
+        <div class="small muted">Server (Express)</div>
+        <div class="pre mono small">import {{ verify }} from '@tip/sdk'
+          
+app.get('/api/protected', (req,res)=>{
+  const proof = req.headers['x-402-payment']
+  if (!verify(proof)) return res.status(402).send('Payment required')
+  res.json({ ok: true })
+})</div>
+      </div>
+      <div class="panel">
+        <div class="small muted">Client (HTML)</div>
+        <div class="pre mono small">&lt;button data-amount="0.25" data-network="solana" class="tip-btn"&gt;
+  Tip 0.25 $TIP
+&lt;/button&gt;</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tokenomics -->
+  <div id="tokenomics" class="container section">
+    <h2>Tokenomics</h2>
+    <div class="grid three">
+      <div class="panel"><b>Supply</b><div class="small" style="margin-top:6px">1,000,000,000 $TIP; multi‑chain deployments.</div></div>
+      <div class="panel"><b>Distribution</b><ul style="margin:8px 0 0 18px;color:#cfd6e7"><li>60% Ecosystem + Liquidity</li><li>20% Community (creator boosts)</li><li>10% Team (4yr vest)</li><li>10% Treasury</li></ul></div>
+      <div class="panel"><b>Fees</b><div class="small" style="margin-top:6px">0 tax on tips. Optional 0.2% gateway fee for cross‑chain auto‑convert and streaming.</div></div>
+    </div>
+  </div>
+
+  <!-- Roadmap -->
+  <div id="roadmap" class="container section">
+    <h2>Roadmap</h2>
+    <div class="grid three">
+      <div class="panel"><b>Q1</b><ul style="margin:8px 0 0 18px;color:#cfd6e7"><li>Mainnet $TIP (SOL + ETH + BASE)</li><li>SDK v1</li><li>Creator tip links</li></ul></div>
+      <div class="panel"><b>Q2</b><ul style="margin:8px 0 0 18px;color:#cfd6e7"><li>Subscriptions & streaming</li><li>Gateway auto‑convert</li><li>Public analytics</li></ul></div>
+      <div class="panel"><b>Q3</b><ul style="margin:8px 0 0 18px;color:#cfd6e7"><li>Agent payments</li><li>Mobile SDK</li><li>Platform revenue shares</li></ul></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="container cta" id="get">
+    <div>
+      <h3 style="margin:0;font-size:26px">Start accepting tips today</h3>
+      <div class="muted" style="margin-top:6px">Add one header, ship a button, get paid. $TIP settles instantly via x402.</div>
+    </div>
+    <div style="justify-self:end;display:flex;gap:10px">
+      <a class="btn btn-yellow">Get $TIP</a>
+      <a class="btn">Whitepaper</a>
+    </div>
+  </div>
+
+  <footer>© <span id="year"></span> $TIP • Built on x402</footer>
+
+  <!-- Simulate modal -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="head">
+        <b>Simulate a tip</b>
+        <button id="closeModal" class="btn">✕</button>
+      </div>
+      <div class="body">
+        <div class="grid-2">
+          <div>
+            <div class="small muted">Network</div>
+            <div class="net-grid" id="netGrid"></div>
+          </div>
+          <div>
+            <div class="small muted">Amount</div>
+            <div class="range-wrap" style="margin-top:6px">
+              <input id="modalAmount" type="range" min="0.05" max="25" step="0.05" value="0.50"/>
+              <div class="mono" id="modalAmountLabel">0.50 $TIP</div>
+            </div>
+            <a class="btn btn-yellow" style="margin-top:10px;width:100%;justify-content:center" id="sendTest">Send test tip</a>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:14px">
+          <div class="small muted">What happens</div>
+          <ul style="margin:6px 0 0 18px;color:#cfd6e7">
+            <li>Client signs a minimal payload and posts payment proof</li>
+            <li>Server verifies the <span class="pill">x-402-payment</span> header</li>
+            <li>Protected content or action is unlocked</li>
+          </ul>
+        </div>
+        <div class="qr"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const networks = [
+    {id:'sol', name:'Solana', short:'solana', color:'#14f195'},
+    {id:'eth', name:'Ethereum', short:'ethereum', color:'#627eea'},
+    {id:'base', name:'Base', short:'base', color:'#0052ff'},
+    {id:'bsc', name:'BNB', short:'bsc', color:'#f0b90b'},
+    {id:'poly', name:'Polygon', short:'polygon', color:'#8247e5'},
+    {id:'avax', name:'Avalanche', short:'avalanche', color:'#e84142'},
+    {id:'arb', name:'Arbitrum', short:'arbitrum', color:'#2d374b'},
+    {id:'op', name:'Optimism', short:'optimism', color:'#ff0420'},
+  ];
+  const netBtn = document.getElementById('netBtn');
+  const netMenu = document.getElementById('netMenu');
+  const netIcon = document.getElementById('netIcon');
+  const netLabel = document.getElementById('netLabel');
+  const amount = document.getElementById('amount');
+  const amountLabel = document.getElementById('amountLabel');
+  const curlBox = document.getElementById('curlBox');
+  const tipsList = document.getElementById('tipsList');
+  const overlay = document.getElementById('overlay');
+  const openModalBtn = document.getElementById('openModalBtn');
+  const closeModal = document.getElementById('closeModal');
+  const netGrid = document.getElementById('netGrid');
+  const modalAmount = document.getElementById('modalAmount');
+  const modalAmountLabel = document.getElementById('modalAmountLabel');
+  const copyBtn = document.getElementById('copyBtn');
+  const year = document.getElementById('year');
+
+  year.textContent = new Date().getFullYear();
+
+  let current = networks[0];
+
+  function iconEl(color){
+    const el = document.createElement('div');
+    el.className = 'svg-ico';
+    el.style.background = color;
+    el.style.border = '1px solid rgba(0,0,0,.25)';
+    return el;
+  }
+
+  function renderMenu(){
+    netMenu.innerHTML = '';
+    networks.forEach(n=>{
+      const b = document.createElement('button');
+      const i = iconEl(n.color);
+      b.appendChild(i);
+      const wrap = document.createElement('div');
+      wrap.innerHTML = '<div style="font-size:14px">'+n.name+'</div><div class="small muted">'+n.short+'</div>';
+      b.appendChild(wrap);
+      b.addEventListener('click',()=>{ setNetwork(n); netMenu.classList.remove('open'); });
+      netMenu.appendChild(b);
+    });
+  }
+
+  function renderGrid(){
+    netGrid.innerHTML = '';
+    networks.forEach(n=>{
+      const item = document.createElement('div');
+      item.className = 'net-item' + (n.id===current.id ? ' active' : '');
+      const i = iconEl(n.color);
+      const span = document.createElement('span'); span.textContent = n.short;
+      item.appendChild(i); item.appendChild(span);
+      item.addEventListener('click',()=>{ setNetwork(n); renderGrid(); });
+      netGrid.appendChild(item);
+    });
+  }
+
+  function setNetwork(n){
+    current = n;
+    netIcon.style.background = n.color;
+    netLabel.textContent = n.short;
+    updateCurl();
+  }
+
+  function updateCurl(){
+    curlBox.textContent = `curl https://api.example.com/content\n  -H "x-402-payment: $TIP ${Number(amount.value).toFixed(2)} ${current.short}"`;
+  }
+
+  function renderTips(){
+    const sample = [
+      {a:'9x7...ab', v:0.25, t:'2m'},
+      {a:'2fd...91', v:1.00, t:'9m'},
+      {a:'8aa...32', v:3.50, t:'27m'},
+    ];
+    tipsList.innerHTML = '';
+    sample.forEach(r=>{
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${r.a} · tipped <b>${r.v.toFixed(2)} $TIP</b></span><span class="muted">${r.t} ago</span>`;
+      tipsList.appendChild(li);
+    });
+  }
+
+  // Tabs
+  const tabContent = document.getElementById('tabContent');
+  function setTab(id){
+    const creators = [
+      {t:'Tip Widgets', d:'Paste one line, get a modern tipping UI with split payouts, QR and deep links.'},
+      {t:'Subscriptions', d:'Stream micro‑tips per minute or per view for ongoing support.'},
+      {t:'Paywalled Files', d:'x402 header lets you gate any file, image or short clip without accounts.'},
+    ];
+    const apis = [
+      {t:'Per‑request Billing', d:'Charge $TIP per call; server verifies the x-402-payment header.'},
+      {t:'Rate‑limit Upgrades', d:'Swap 429 for 402 to upsell premium tiers instantly.'},
+      {t:'Agent Payments', d:'Autonomous agents can pay as they fetch data across endpoints.'},
+    ];
+    const platforms = [
+      {t:'Cross‑chain Gateways', d:'Users pay on their chain; gateway converts to $TIP for your backend.'},
+      {t:'Custody‑optional', d:'Hold nothing; creators receive direct to their wallets.'},
+      {t:'Analytics', d:'Revenue dashboards, top tippers, LTV, churn for subs.'},
+    ];
+    const data = id==='apis'?apis: id==='platforms'?platforms:creators;
+    tabContent.innerHTML = '';
+    data.forEach(card=>{
+      const div = document.createElement('div');
+      div.className='panel';
+      div.innerHTML = `<b>${card.t}</b><div class="small" style="margin-top:6px">${card.d}</div>`;
+      tabContent.appendChild(div);
+    });
+    document.getElementById('tabCreators').classList.toggle('active', id==='creators');
+    document.getElementById('tabAPIs').classList.toggle('active', id==='apis');
+    document.getElementById('tabPlatforms').classList.toggle('active', id==='platforms');
+  }
+
+  // Events
+  netBtn.addEventListener('click',()=>netMenu.classList.toggle('open'));
+  document.addEventListener('click',e=>{ if(!netBtn.contains(e.target) && !netMenu.contains(e.target)) netMenu.classList.remove('open') });
+
+  amount.addEventListener('input', e=>{
+    amountLabel.textContent = Number(e.target.value).toFixed(2) + ' $TIP';
+    updateCurl();
+  });
+
+  copyBtn.addEventListener('click',()=>{
+    const tmp = document.createElement('textarea'); tmp.value = curlBox.textContent; document.body.appendChild(tmp);
+    tmp.select(); document.execCommand('copy'); document.body.removeChild(tmp);
+    copyBtn.textContent='Copied'; setTimeout(()=>copyBtn.textContent='Copy',1000);
+  });
+
+  openModalBtn.addEventListener('click',()=>{ overlay.classList.add('open'); renderGrid(); modalAmount.value = amount.value; modalAmount.dispatchEvent(new Event('input'));});
+  document.getElementById('closeModal').addEventListener('click',()=>overlay.classList.remove('open'));
+
+  modalAmount.addEventListener('input', e=> modalAmountLabel.textContent = Number(e.target.value).toFixed(2) + ' $TIP');
+
+  document.getElementById('sendTest').addEventListener('click',()=>{
+    overlay.classList.remove('open');
+    const li = document.createElement('li');
+    li.innerHTML = `<span>you · tipped <b>${Number(modalAmount.value).toFixed(2)} $TIP</b> (${current.short})</span><span class="muted">just now</span>`;
+    tipsList.prepend(li);
+  });
+
+  document.getElementById('tabCreators').addEventListener('click',()=>setTab('creators'));
+  document.getElementById('tabAPIs').addEventListener('click',()=>setTab('apis'));
+  document.getElementById('tabPlatforms').addEventListener('click',()=>setTab('platforms'));
+
+  // Init
+  renderMenu(); setNetwork(current); updateCurl(); renderTips(); setTab('creators');
+</script>
+</body>
+</html>
